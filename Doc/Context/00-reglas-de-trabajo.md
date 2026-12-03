@@ -66,5 +66,6 @@ Una versión nueva cambia el número en tres sitios a la vez: la cabecera `Versi
    carpeta de wp.localhost y `define( 'SHOPEAME_UPDATE_INFO_URL', '<url del info.json>' );` en `wp-config.php` (ver la
    [página de desarrollo](../Dev/como-desarrollar-y-publicar-shopeame-para-woocommerce.md)). Al terminar se quita la
    constante, se borra la carpeta y se vuelve a copiar el plugin del repositorio.
-5. Actualizar `Doc/Context`, las páginas de `Doc/User` o `Doc/Dev` afectadas y el `readme.txt` si cambia lo que se
+5. Actualizar `Doc/Context`, las páginas de usuario y de eventos afectadas (están en el plugin Shopeame de
+   FacturaScripts: `facturascripts/Plugins/Shopeame/Doc/User` y `Doc/Dev`) y el `readme.txt` si cambia lo que se
    envía a shopea.me o a GitHub (sección **External services**).

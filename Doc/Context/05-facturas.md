@@ -67,7 +67,7 @@ pulsar el botón de un pedido.
 Los errores de shopea.me (`erp-offline`, `erp-not-supported`, `erp-error`, `invoice-not-found`, `unknown-event` de un
 servidor antiguo...) se traducen a mensajes para el usuario en `shopeame_facturas::error_message()` y se anotan en el
 registro de WooCommerce con la fuente `shopeame`. La tabla completa está en
-[`Doc/Dev/eventos-que-envia-shopeame-para-woocommerce.md`](../Dev/eventos-que-envia-shopeame-para-woocommerce.md).
+[`Doc/Dev/eventos-que-envia-shopeame-para-woocommerce.md`](../../../facturascripts/Plugins/Shopeame/Doc/Dev/eventos-que-envia-shopeame-para-woocommerce.md) del plugin Shopeame.
 
 ## 5.6 Limitación conocida del ERP
 

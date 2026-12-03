@@ -109,6 +109,6 @@ responde con los datos de
 
 ## Ver también
 
-- [Cómo actualizar el plugin Shopeame](../User/como-actualizar-el-plugin-shopeame.md)
-- [Endpoint de vinculación de Shopeame para WooCommerce](endpoint-de-vinculacion-de-shopeame-para-woocommerce.md)
-- [Eventos que envía Shopeame para WooCommerce](eventos-que-envia-shopeame-para-woocommerce.md)
+- [Cómo actualizar el plugin Shopeame](https://github.com/FacturaScripts/shopeame/blob/main/Doc/User/como-actualizar-el-plugin-shopeame.md)
+- [Endpoint de vinculación de Shopeame para WooCommerce](https://github.com/FacturaScripts/shopeame/blob/main/Doc/Dev/endpoint-de-vinculacion-de-shopeame-para-woocommerce.md)
+- [Eventos que envía Shopeame para WooCommerce](https://github.com/FacturaScripts/shopeame/blob/main/Doc/Dev/eventos-que-envia-shopeame-para-woocommerce.md)
