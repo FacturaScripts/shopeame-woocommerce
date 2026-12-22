@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Shopeame plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Shopeame 1.0.0\n"
+"Project-Id-Version: Shopeame 1.0.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 15:53+0100\n"
+"POT-Creation-Date: 2026-12-22 16:32+0100\n"
 "PO-Revision-Date: 2026-11-02 17:49+0100\n"
 "Last-Translator: Shopeame\n"
 "Language-Team: Spanish (Spain)\n"
@@ -203,11 +203,11 @@ msgstr "Clave secreta (Consumer secret)"
 
 #: includes/shopeame_menu.php:226
 msgid ""
-"Treat these keys like a password: anyone who has them can read the orders "
-"and products of your store through the WooCommerce API."
+"Treat these keys like a password: anyone who has them can read and change "
+"the data of your store through the WooCommerce API."
 msgstr ""
-"Trata estas claves como una contraseña: cualquiera con ellas puede leer los "
-"pedidos y productos de tu tienda a través de la API de WooCommerce."
+"Trata estas claves como una contraseña: cualquiera con ellas puede leer y "
+"modificar los datos de tu tienda a través de la API de WooCommerce."
 
 #: includes/shopeame_menu.php:234
 msgid "Regenerate API keys"
@@ -290,8 +290,12 @@ msgid "Check connection"
 msgstr "Comprobar conexión"
 
 #: includes/shopeame_menu.php:324
-msgid "This will unlink the store from Shopeame. Do you want to continue?"
-msgstr "Esta acción desvinculará la tienda de Shopeame. ¿Quieres continuar?"
+msgid ""
+"This will unlink the store from Shopeame and revoke its API keys. Do you "
+"want to continue?"
+msgstr ""
+"Esta acción desvinculará la tienda de Shopeame y revocará sus claves de la "
+"API. ¿Quieres continuar?"
 
 #: includes/shopeame_menu.php:327
 msgid "Unlink store"
@@ -348,30 +352,32 @@ msgstr "La conexión con shopea.me funciona correctamente."
 msgid "The connection with shopea.me could not be confirmed."
 msgstr "No se pudo confirmar la conexión con shopea.me."
 
-#: includes/shopeame_menu.php:543
-msgid "Store unlinked from shopea.me."
-msgstr "Tienda desvinculada de shopea.me."
+#: includes/shopeame_menu.php:546
+msgid "Store unlinked from shopea.me and API keys revoked."
+msgstr "Tienda desvinculada de shopea.me y claves de la API revocadas."
 
-#: includes/shopeame_menu.php:545
+#: includes/shopeame_menu.php:548
 msgid ""
-"The local credentials were deleted, but shopea.me did not confirm the "
-"unlinking."
+"The local credentials were deleted and the API keys revoked, but shopea.me "
+"did not confirm the unlinking. If the store is still there, unlink it on "
+"shopea.me before linking it again."
 msgstr ""
-"Se borraron las credenciales locales, pero shopea.me no confirmó la "
-"desvinculación."
+"Se borraron las credenciales locales y se revocaron las claves de la API, "
+"pero shopea.me no confirmó la desvinculación. Si la tienda sigue allí, "
+"desvincúlala en shopea.me antes de volver a vincularla."
 
-#: includes/shopeame_menu.php:559
+#: includes/shopeame_menu.php:562
 msgid ""
 "The connection data saved in this plugin was deleted without changing shopea."
 "me."
 msgstr ""
 "Se borraron los datos de conexión de la app sin modificar ShopeameServer."
 
-#: includes/shopeame_menu.php:571
+#: includes/shopeame_menu.php:574
 msgid "Settings saved."
 msgstr "Ajustes guardados."
 
-#: includes/shopeame_menu.php:596
+#: includes/shopeame_menu.php:599
 msgid ""
 "The store was already linked. Its data was recovered without creating a new "
 "store."
@@ -379,11 +385,11 @@ msgstr ""
 "La tienda ya estaba vinculada. Se recuperaron sus datos sin crear una tienda "
 "nueva."
 
-#: includes/shopeame_menu.php:599
+#: includes/shopeame_menu.php:602
 msgid "The store was reactivated and linked with shopea.me successfully."
 msgstr "La tienda se reactivó y quedó vinculada con shopea.me correctamente."
 
-#: includes/shopeame_menu.php:601
+#: includes/shopeame_menu.php:604
 msgid "Store linked with shopea.me successfully."
 msgstr "Tienda vinculada con shopea.me correctamente."
 
@@ -398,3 +404,23 @@ msgid ""
 msgstr ""
 "Conecta tu tienda WooCommerce con shopea.me para sincronizar los pedidos con "
 "tu ERP FacturaScripts."
+
+#~ msgid ""
+#~ "Treat these keys like a password: anyone who has them can read the orders "
+#~ "and products of your store through the WooCommerce API."
+#~ msgstr ""
+#~ "Trata estas claves como una contraseña: cualquiera con ellas puede leer "
+#~ "los pedidos y productos de tu tienda a través de la API de WooCommerce."
+
+#~ msgid "This will unlink the store from Shopeame. Do you want to continue?"
+#~ msgstr "Esta acción desvinculará la tienda de Shopeame. ¿Quieres continuar?"
+
+#~ msgid "Store unlinked from shopea.me."
+#~ msgstr "Tienda desvinculada de shopea.me."
+
+#~ msgid ""
+#~ "The local credentials were deleted, but shopea.me did not confirm the "
+#~ "unlinking."
+#~ msgstr ""
+#~ "Se borraron las credenciales locales, pero shopea.me no confirmó la "
+#~ "desvinculación."

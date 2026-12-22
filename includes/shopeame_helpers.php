@@ -255,6 +255,31 @@ function shopeame_delete_api_keys() {
 }
 
 /**
+ * Revoca la clave de la API que creó el plugin y borra la copia guardada en WordPress, para que shopea.me no pueda
+ * seguir usándola cuando se desvincula la tienda. Si se vuelve a vincular, se genera otra.
+ *
+ * Solo borra la clave guardada por el plugin: si el usuario ha creado otras, se quedan como están.
+ *
+ * @return void
+ */
+function shopeame_revoke_api_keys() {
+    global $wpdb;
+
+    $consumer_key = get_option( SHOPEAME_OPTION_API_USER, '' );
+    if ( is_string( $consumer_key ) && $consumer_key !== '' && function_exists( 'wc_api_hash' ) ) {
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- tabla propia de WooCommerce sin API pública; no se cachea.
+        $wpdb->delete(
+            $wpdb->prefix . 'woocommerce_api_keys',
+            array( 'consumer_key' => wc_api_hash( $consumer_key ) ),
+            array( '%s' )
+        );
+    }
+
+    delete_option( SHOPEAME_OPTION_API_USER );
+    delete_option( SHOPEAME_OPTION_API_KEY );
+}
+
+/**
  * Da permiso de lectura y escritura a la clave de la API que creó el plugin, sin cambiar la clave, para que
  * shopea.me pueda actualizar el stock, los precios y los productos sin tener que vincular otra vez la tienda.
  *

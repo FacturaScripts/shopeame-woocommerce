@@ -223,7 +223,7 @@ class shopeame_menu {
                     'shopeame-cs',
                     __( 'Consumer secret', 'shopeame' ),
                     $api_key,
-                    __( 'Treat these keys like a password: anyone who has them can read the orders and products of your store through the WooCommerce API.', 'shopeame' )
+                    __( 'Treat these keys like a password: anyone who has them can read and change the data of your store through the WooCommerce API.', 'shopeame' )
                 );
                 ?>
             </div>
@@ -321,7 +321,7 @@ class shopeame_menu {
                     <button type="submit" class="button"><?php esc_html_e( 'Check connection', 'shopeame' ); ?></button>
                 </form>
                 <form method="post" action=""
-                      data-shopeame-confirm="<?php esc_attr_e( 'This will unlink the store from Shopeame. Do you want to continue?', 'shopeame' ); ?>">
+                      data-shopeame-confirm="<?php esc_attr_e( 'This will unlink the store from Shopeame and revoke its API keys. Do you want to continue?', 'shopeame' ); ?>">
                     <?php wp_nonce_field( self::NONCE_ACTION ); ?>
                     <input type="hidden" name="shopeame_action" value="unlink">
                     <button type="submit" class="button shopeame-button-critical"><?php esc_html_e( 'Unlink store', 'shopeame' ); ?></button>
@@ -522,7 +522,7 @@ class shopeame_menu {
     }
 
     /**
-     * Desvincula la tienda en shopea.me y borra las credenciales locales.
+     * Desvincula la tienda en shopea.me, borra las credenciales locales y revoca la clave de la API.
      *
      * @return void
      */
@@ -539,10 +539,13 @@ class shopeame_menu {
         // en un estado intermedio; el usuario siempre podrá volver a vincularla
         shopeame_clear_link_credentials();
 
+        // la clave permite escribir en la tienda: no debe seguir activa sin vinculación
+        shopeame_revoke_api_keys();
+
         if ( $result['ok'] ) {
-            $this->notice( 'success', __( 'Store unlinked from shopea.me.', 'shopeame' ) );
+            $this->notice( 'success', __( 'Store unlinked from shopea.me and API keys revoked.', 'shopeame' ) );
         } else {
-            $this->notice( 'warning', __( 'The local credentials were deleted, but shopea.me did not confirm the unlinking.', 'shopeame' ) );
+            $this->notice( 'warning', __( 'The local credentials were deleted and the API keys revoked, but shopea.me did not confirm the unlinking. If the store is still there, unlink it on shopea.me before linking it again.', 'shopeame' ) );
         }
     }
 

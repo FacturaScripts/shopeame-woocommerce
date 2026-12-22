@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 15:53+0100\n"
+"POT-Creation-Date: 2026-12-22 16:32+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -194,8 +194,8 @@ msgstr ""
 
 #: includes/shopeame_menu.php:226
 msgid ""
-"Treat these keys like a password: anyone who has them can read the orders "
-"and products of your store through the WooCommerce API."
+"Treat these keys like a password: anyone who has them can read and change "
+"the data of your store through the WooCommerce API."
 msgstr ""
 
 #: includes/shopeame_menu.php:234
@@ -270,7 +270,9 @@ msgid "Check connection"
 msgstr ""
 
 #: includes/shopeame_menu.php:324
-msgid "This will unlink the store from Shopeame. Do you want to continue?"
+msgid ""
+"This will unlink the store from Shopeame and revoke its API keys. Do you "
+"want to continue?"
 msgstr ""
 
 #: includes/shopeame_menu.php:327
@@ -324,37 +326,38 @@ msgstr ""
 msgid "The connection with shopea.me could not be confirmed."
 msgstr ""
 
-#: includes/shopeame_menu.php:543
-msgid "Store unlinked from shopea.me."
+#: includes/shopeame_menu.php:546
+msgid "Store unlinked from shopea.me and API keys revoked."
 msgstr ""
 
-#: includes/shopeame_menu.php:545
+#: includes/shopeame_menu.php:548
 msgid ""
-"The local credentials were deleted, but shopea.me did not confirm the "
-"unlinking."
+"The local credentials were deleted and the API keys revoked, but shopea.me "
+"did not confirm the unlinking. If the store is still there, unlink it on "
+"shopea.me before linking it again."
 msgstr ""
 
-#: includes/shopeame_menu.php:559
+#: includes/shopeame_menu.php:562
 msgid ""
 "The connection data saved in this plugin was deleted without changing shopea."
 "me."
 msgstr ""
 
-#: includes/shopeame_menu.php:571
+#: includes/shopeame_menu.php:574
 msgid "Settings saved."
 msgstr ""
 
-#: includes/shopeame_menu.php:596
+#: includes/shopeame_menu.php:599
 msgid ""
 "The store was already linked. Its data was recovered without creating a new "
 "store."
 msgstr ""
 
-#: includes/shopeame_menu.php:599
+#: includes/shopeame_menu.php:602
 msgid "The store was reactivated and linked with shopea.me successfully."
 msgstr ""
 
-#: includes/shopeame_menu.php:601
+#: includes/shopeame_menu.php:604
 msgid "Store linked with shopea.me successfully."
 msgstr ""
 

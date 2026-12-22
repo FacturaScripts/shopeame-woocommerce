@@ -3,7 +3,7 @@
  * Plugin Name:          Shopeame
  * Plugin URI:           https://shopea.me/woocommerce
  * Description:          Connects your WooCommerce store with shopea.me to sync orders with your FacturaScripts ERP and download their invoices.
- * Version:              1.0.1
+ * Version:              1.0.2
  * Requires at least:    6.5
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -28,7 +28,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /** Versión actual del plugin. Debe coincidir con la cabecera «Version» y con el «Stable tag» del readme.txt. */
-define( 'SHOPEAME_VERSION', '1.0.1' );
+define( 'SHOPEAME_VERSION', '1.0.2' );
 
 /** Ruta absoluta del archivo principal del plugin. */
 define( 'SHOPEAME_PLUGIN_FILE', __FILE__ );

@@ -58,9 +58,10 @@ vista vinculada con un aviso de que no se pudo confirmar.
   `exists: false` si la tienda está desvinculada (`404`, `shop-unlinked`) o el token no es válido (`401`).
 - **Desvincular**: evento `unlink_shop`, que en el servidor hace `softDelete()` de la tienda (estado `deleted`).
   El plugin borra sus credenciales locales aunque el servidor falle, para no quedarse a medias, y avisa con un aviso
-  de advertencia si no hubo confirmación.
+  de advertencia si no hubo confirmación. También revoca la clave de la API con `shopeame_revoke_api_keys()`, porque
+  permite escribir en la tienda (ver [decisión 0008](Decisiones/0008-revocar-la-clave-al-desvincular.md)).
 - **Borrar datos de la app**: solo borra las credenciales locales, sin llamar al servidor ni tocar las claves de la
   API. Sirve cuando la tienda ya no existe en shopea.me o se ha restaurado una copia de la web.
 
-Las claves de la API de WooCommerce no se borran al desvincular (se reutilizan al volver a vincular); solo
-`uninstall.php` las elimina.
+`uninstall.php` también elimina las claves. Si la tienda se desvincula desde shopea.me, el plugin no recibe ningún aviso
+y la clave sigue en WooCommerce hasta que se regenera o se revoca a mano.

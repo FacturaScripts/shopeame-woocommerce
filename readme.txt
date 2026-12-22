@@ -4,7 +4,7 @@ Tags: woocommerce, erp, facturascripts, orders, invoicing
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -47,7 +47,7 @@ Yes. The plugin is the connector between your store and shopea.me, so you need t
 
 = What permissions do the generated API keys have? =
 
-The keys are created with **read/write** permission. shopea.me uses them to download the orders and products of your store and, only if you turn it on in shopea.me, to update its stock, prices and products from your ERP. You can revoke them at any time in **WooCommerce > Settings > Advanced > REST API**.
+The keys are created with **read/write** permission. shopea.me uses them to download the orders and products of your store and, only if you turn it on in shopea.me, to update its stock, prices and products from your ERP. They are revoked when you unlink the store from the Shopeame page, and you can also revoke them at any time in **WooCommerce > Settings > Advanced > REST API**.
 
 = What happens to my data if I uninstall the plugin? =
 
@@ -89,6 +89,10 @@ The shopea.me service is provided by Shopeame. Terms and conditions: https://sho
 
 == Changelog ==
 
+= 1.0.2 =
+* Unlinking the store now revokes the API keys created by the plugin. If you link it again, new keys are generated.
+* The Shopeame page now explains that the API keys allow changing the data of the store, not only reading it.
+
 = 1.0.1 =
 * The API keys now have read/write permission, so shopea.me can update the stock, prices and products of the store when you turn on that sync. The key created by version 1.0.0 is updated automatically; you do not need to link the store again.
 * Tested with WordPress 7.2.
@@ -106,6 +110,9 @@ The shopea.me service is provided by Shopeame. Terms and conditions: https://sho
 * Data is removed on uninstall.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+Unlinking the store now revokes the API keys created by the plugin.
 
 = 1.0.1 =
 Gives read/write permission to the API key created by the plugin, needed to sync stock, prices and products from your ERP.
