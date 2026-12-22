@@ -62,6 +62,7 @@ El servidor es el plugin ShopeameServer de FacturaScripts (`../facturascripts/Pl
 - `Lib/Shopeame/ShopLinkNotifier.php` entrega las credenciales de la tienda recién creada al endpoint
   `/wp-json/shopeame/v1/link` del plugin.
 - ShopeameServer descarga los pedidos y lee la configuración de la tienda (por ejemplo la zona horaria) por la API
-  REST de WooCommerce con las claves de solo lectura.
+  REST de WooCommerce con las claves que genera el plugin. Si el usuario lo activa, también actualiza con ellas el
+  stock, los precios y los productos.
 
 Cualquier cambio de eventos, campos o firma se hace en los dos proyectos en el mismo trabajo.

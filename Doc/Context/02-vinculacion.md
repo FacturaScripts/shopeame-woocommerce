@@ -2,11 +2,15 @@
 
 ## 2.1 Claves de la API de WooCommerce
 
-`shopeame_generate_api_keys()` crea una clave de la API REST con permiso **read** y descripción `Shopeame` en la
+`shopeame_generate_api_keys()` crea una clave de la API REST con permiso **read_write** y descripción `Shopeame` en la
 tabla `{prefijo}woocommerce_api_keys`, igual que hace WooCommerce en `WC_AJAX::update_api_key()`: no hay función
 pública para hacerlo. Antes borra las claves `Shopeame` anteriores para no acumularlas. WooCommerce guarda la consumer
 key con hash, así que el plugin conserva el par en claro en sus opciones: shopea.me lo necesita y la pantalla lo
 muestra para copiarlo. Se crea con el usuario actual (`get_current_user_id()`).
+
+La 1.0.0 la creaba de solo lectura y la tienda respondía 401 a cualquier cambio de stock, precios o productos.
+`shopeame_maybe_upgrade()` corrige esa clave al actualizar con `shopeame_allow_api_key_write()`, sin cambiarla (ver
+[decisión 0007](Decisiones/0007-clave-de-lectura-y-escritura.md)).
 
 ## 2.2 Opción 1: copiar los datos en shopea.me
 

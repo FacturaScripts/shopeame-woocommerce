@@ -48,6 +48,7 @@ function shopeame_server_url() {
  *
  * Hasta la versión 1.0.0 las credenciales de vinculación se guardaban en las opciones genéricas
  * «shop_uuid» y «webhook_token»; ahora llevan el prefijo del plugin para no chocar con otros plugins.
+ * También da permiso de escritura a la clave de la API que creó el plugin.
  *
  * @return void
  */
@@ -65,6 +66,14 @@ function shopeame_maybe_upgrade() {
         delete_option( 'shop_uuid' );
         delete_option( 'webhook_token' );
     }
+
+    // sin WooCommerce no podemos corregir la clave: no damos la versión por migrada y se repite más adelante
+    if ( ! function_exists( 'wc_api_hash' ) ) {
+        return;
+    }
+
+    // hasta la versión 1.0.0 la clave se creaba de solo lectura
+    shopeame_allow_api_key_write();
 
     update_option( SHOPEAME_OPTION_DB_VERSION, SHOPEAME_VERSION );
 }
@@ -246,7 +255,37 @@ function shopeame_delete_api_keys() {
 }
 
 /**
- * Genera (o regenera) una clave REST de WooCommerce con permisos de lectura y la guarda en options
+ * Da permiso de lectura y escritura a la clave de la API que creó el plugin, sin cambiar la clave, para que
+ * shopea.me pueda actualizar el stock, los precios y los productos sin tener que vincular otra vez la tienda.
+ *
+ * Solo toca la clave guardada por el plugin: si el usuario ha creado otras, se quedan como están.
+ *
+ * @return void
+ */
+function shopeame_allow_api_key_write() {
+    global $wpdb;
+
+    $consumer_key = get_option( SHOPEAME_OPTION_API_USER, '' );
+    if ( ! is_string( $consumer_key ) || $consumer_key === '' ) {
+        return;
+    }
+
+    // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- tabla propia de WooCommerce sin API pública; no se cachea.
+    $wpdb->update(
+        $wpdb->prefix . 'woocommerce_api_keys',
+        array( 'permissions' => 'read_write' ),
+        array(
+            'consumer_key' => wc_api_hash( $consumer_key ),
+            'description'  => SHOPEAME_API_KEY_DESCRIPTION,
+            'permissions'  => 'read',
+        ),
+        array( '%s' ),
+        array( '%s', '%s', '%s' )
+    );
+}
+
+/**
+ * Genera (o regenera) una clave REST de WooCommerce con permisos de lectura y escritura y la guarda en options
  * para poder mostrarla y usarla al vincular.
  *
  * El consumer_key se guarda hasheado en la tabla de WooCommerce; conservamos el par en claro en
@@ -273,7 +312,7 @@ function shopeame_generate_api_keys() {
         array(
             'user_id'         => get_current_user_id(),
             'description'     => SHOPEAME_API_KEY_DESCRIPTION,
-            'permissions'     => 'read',
+            'permissions'     => 'read_write',
             'consumer_key'    => wc_api_hash( $consumer_key ),
             'consumer_secret' => $consumer_secret,
             'truncated_key'   => substr( $consumer_key, -7 ),
